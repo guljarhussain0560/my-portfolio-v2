@@ -1,16 +1,16 @@
 import "./globals.css";
+import { personalInfo } from "@/data/constants";
 
 export const metadata = {
-  title: "Guljar Hussain | Full Stack Developer & AI/ML Engineer",
-  description:
-    "Portfolio of Guljar Hussain – a passionate Full Stack Developer & AI/ML Engineer specializing in React, Spring Boot, Python, TensorFlow, and modern web technologies. B.Tech CSE student at Assam University.",
+  title: `${personalInfo.name} | ${personalInfo.title}`,
+  description: personalInfo.description,
   keywords:
-    "Guljar Hussain, Full Stack Developer, AI Engineer, ML Engineer, React, Next.js, Spring Boot, Python, Portfolio",
-  authors: [{ name: "Guljar Hussain" }],
+    `${personalInfo.name}, Full Stack Developer, AI Engineer, ML Engineer, React, Next.js, Spring Boot, Python, Portfolio`,
+  authors: [{ name: personalInfo.name }],
   openGraph: {
-    title: "Guljar Hussain | Full Stack Developer & AI/ML Engineer",
+    title: `${personalInfo.name} | ${personalInfo.title}`,
     description:
-      "Explore the portfolio of Guljar Hussain – building innovative web apps and AI solutions.",
+      `Explore the portfolio of ${personalInfo.name} – building innovative web apps and AI solutions.`,
     type: "website",
   },
 };

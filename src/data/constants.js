@@ -1,17 +1,23 @@
 // ─── Personal Info ───────────────────────────────────────────────
 export const personalInfo = {
   name: "Guljar Hussain",
+  title: "Full Stack Developer & AI/ML Engineer",
   roles: [
-    "Full Stack Developer",
+    "Python Backend Developer",
+    "Java Backend Developer",
+    "React & Next.js Developer",
+    "Full Stack Engineer",
+    "REST API Architect",
     "AI/ML Engineer",
-    "Data Scientist",
-    "Software Engineer",
+    "Software Engineer"
   ],
   description:
     "I am a passionate Full Stack Developer & AI/ML enthusiast currently pursuing B.Tech in Computer Science from Assam University, Silchar. I love building scalable web applications and intelligent systems that solve real-world problems.",
+  university: "Assam University, Silchar",
+  location: "Assam, India",
   github: "https://github.com/guljarhussain0560",
-  linkedin: "https://linkedin.com/in/guljar-hussain",
-  email: "guljarhussain0560@gmail.com",
+  linkedin: "https://www.linkedin.com/in/guljar-hussain-7953a9243/",
+  email: "guljarhussain7865@gmail.com",
   profileImage: "/assets/profile.png",
   resume:
     "https://drive.google.com/file/d/your-resume-link/view?usp=sharing",

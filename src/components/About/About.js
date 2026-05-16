@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { FaCode, FaBrain, FaDatabase, FaRocket } from "react-icons/fa";
+import { personalInfo } from "@/data/constants";
 import styles from "./About.module.css";
 
 const highlights = [
@@ -56,7 +57,7 @@ export default function About() {
           <div className={styles.aboutText}>
             <p>
               I&apos;m a <strong>B.Tech CSE</strong> student at{" "}
-              <strong>Assam University, Silchar</strong> with a deep passion for
+              <strong>{personalInfo.university}</strong> with a deep passion for
               technology, software development, and artificial intelligence.
             </p>
             <p>

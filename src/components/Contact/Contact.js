@@ -1,11 +1,14 @@
 "use client";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import { personalInfo } from "@/data/constants";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
   HiOutlineMail,
   HiOutlineLocationMarker,
-  HiOutlinePhone,
+  HiCheck,
+  HiExclamation,
 } from "react-icons/hi";
 import styles from "./Contact.module.css";
 
@@ -20,6 +23,30 @@ const itemVariants = {
 };
 
 export default function Contact() {
+  const formRef = useRef();
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("sending");
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+      );
+      setStatus("success");
+      formRef.current.reset();
+      setTimeout(() => setStatus("idle"), 5000);
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 5000);
+    }
+  };
+
   return (
     <section id="contact" className="section">
       <motion.div
@@ -67,7 +94,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className={styles.itemLabel}>Location</p>
-                  <p className={styles.itemValue}>Assam, India</p>
+                  <p className={styles.itemValue}>{personalInfo.location}</p>
                 </div>
               </div>
             </div>
@@ -98,23 +125,17 @@ export default function Contact() {
 
           {/* Contact Form */}
           <motion.form
+            ref={formRef}
             className={`glass-card ${styles.contactForm}`}
             variants={itemVariants}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const formData = new FormData(e.target);
-              const email = personalInfo.email;
-              const subject = formData.get("subject");
-              const body = `From: ${formData.get("name")}%0D%0AEmail: ${formData.get("email")}%0D%0A%0D%0A${formData.get("message")}`;
-              window.open(`mailto:${email}?subject=${subject}&body=${body}`);
-            }}
+            onSubmit={handleSubmit}
           >
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Your Name</label>
                 <input
                   type="text"
-                  name="name"
+                  name="from_name"
                   className={styles.formInput}
                   placeholder="John Doe"
                   required
@@ -124,7 +145,7 @@ export default function Contact() {
                 <label className={styles.formLabel}>Your Email</label>
                 <input
                   type="email"
-                  name="email"
+                  name="from_email"
                   className={styles.formInput}
                   placeholder="john@example.com"
                   required
@@ -154,9 +175,36 @@ export default function Contact() {
               />
             </div>
 
-            <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-              <HiOutlineMail size={18} />
-              Send Message
+            <button
+              type="submit"
+              className="btn-primary"
+              style={{ width: "100%", justifyContent: "center" }}
+              disabled={status === "sending"}
+            >
+              {status === "sending" && (
+                <>
+                  <span className={styles.spinner} />
+                  Sending...
+                </>
+              )}
+              {status === "success" && (
+                <>
+                  <HiCheck size={18} />
+                  Message Sent!
+                </>
+              )}
+              {status === "error" && (
+                <>
+                  <HiExclamation size={18} />
+                  Failed — Try Again
+                </>
+              )}
+              {status === "idle" && (
+                <>
+                  <HiOutlineMail size={18} />
+                  Send Message
+                </>
+              )}
             </button>
           </motion.form>
         </div>
@@ -164,3 +212,4 @@ export default function Contact() {
     </section>
   );
 }
+

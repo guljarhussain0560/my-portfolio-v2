@@ -238,7 +238,7 @@ export const themes = {
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [currentTheme, setCurrentTheme] = useState("cyberpunk");
+  const [currentTheme, setCurrentTheme] = useState("matrix");
 
   useEffect(() => {
     const saved = localStorage.getItem("portfolio-theme");
