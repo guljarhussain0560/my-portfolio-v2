@@ -53,7 +53,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            👋 Hello, I&apos;m
+            Hello, I&apos;m
           </motion.p>
 
           <motion.h1
@@ -165,21 +165,42 @@ export default function Hero() {
             animate={{ y: [-10, 10, -10] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
-            💻 Full Stack
+            🐍 Python
           </motion.div>
           <motion.div
             className={`${styles.floatingBadge} ${styles.badge2}`}
             animate={{ y: [10, -10, 10] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           >
-            🤖 AI/ML
+            ☕ Java
           </motion.div>
           <motion.div
             className={`${styles.floatingBadge} ${styles.badge3}`}
             animate={{ y: [-5, 15, -5] }}
             transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
           >
-            📊 Data Science
+            ⚛️ React
+          </motion.div>
+          <motion.div
+            className={`${styles.floatingBadge} ${styles.badge4}`}
+            animate={{ y: [8, -12, 8] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            ▲ Next.js
+          </motion.div>
+          <motion.div
+            className={`${styles.floatingBadge} ${styles.badge5}`}
+            animate={{ y: [-8, 12, -8] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+          >
+            🔗 REST APIs
+          </motion.div>
+          <motion.div
+            className={`${styles.floatingBadge} ${styles.badge6}`}
+            animate={{ y: [6, -14, 6] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            🐘 PostgreSQL
           </motion.div>
         </motion.div>
       </div>

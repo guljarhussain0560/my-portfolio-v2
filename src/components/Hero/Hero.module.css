@@ -166,18 +166,33 @@
 }
 
 .badge1 {
-  top: 10%;
-  right: -20px;
+  top: 5%;
+  right: -40px;
 }
 
 .badge2 {
-  bottom: 20%;
-  left: -30px;
+  top: 40%;
+  left: -50px;
 }
 
 .badge3 {
-  bottom: 0;
-  right: 10%;
+  bottom: -10px;
+  right: -20px;
+}
+
+.badge4 {
+  top: -15px;
+  left: 20%;
+}
+
+.badge5 {
+  top: 55%;
+  right: -55px;
+}
+
+.badge6 {
+  bottom: -10px;
+  left: -15px;
 }
 
 /* ── Scroll Indicator ─────────────────────────────────────────── */
@@ -244,12 +259,29 @@
   }
 
   .badge1 {
-    right: -10px;
+    right: -20px;
     top: 5%;
   }
 
   .badge2 {
-    left: -20px;
+    left: -25px;
+  }
+
+  .badge3 {
+    right: -10px;
+  }
+
+  .badge4 {
+    top: -10px;
+    left: 10%;
+  }
+
+  .badge5 {
+    right: -25px;
+  }
+
+  .badge6 {
+    left: -10px;
   }
 }
 
