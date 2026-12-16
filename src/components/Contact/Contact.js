@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import { personalInfo } from "@/data/constants";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
@@ -40,18 +39,17 @@ export default function Contact() {
     setStatus("sending");
 
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(formRef.current))),
+      });
+      if (!response.ok) throw new Error("Contact request failed (" + response.status + ")");
       setDraft("");
       setStatus("success");
       formRef.current.reset();
     } catch (err) {
-      const reason = err?.text || err?.message || String(err);
-      console.error(`EmailJS error (${err?.status ?? "network"}): ${reason}`);
+      console.error("Contact form:", err.message);
       updateDraft(formRef.current);
       setStatus("error");
     }
