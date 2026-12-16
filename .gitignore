@@ -41,4 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# Local AI coding instructions
+AGENTS.md
+CLAUDE.md
