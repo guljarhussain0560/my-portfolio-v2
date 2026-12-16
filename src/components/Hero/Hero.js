@@ -21,13 +21,11 @@ export default function Hero() {
       return () => clearTimeout(timeout);
     }
 
-    if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % personalInfo.roles.length);
-      return;
-    }
-
     const timeout = setTimeout(() => {
+      if (isDeleting && displayText.length === 1) {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % personalInfo.roles.length);
+      }
       setDisplayText(
         isDeleting
           ? currentRole.substring(0, displayText.length - 1)
@@ -97,15 +95,12 @@ export default function Hero() {
               <HiOutlineMail size={18} />
               Contact Me
             </a>
-            <a
-              href={personalInfo.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline"
-            >
-              <HiDownload size={18} />
-              Resume
-            </a>
+            {personalInfo.resumes.map(({ label, url }) => (
+              <a key={url} href={url} className="btn-outline" download>
+                <HiDownload size={18} />
+                {label}
+              </a>
+            ))}
           </motion.div>
 
           <motion.div

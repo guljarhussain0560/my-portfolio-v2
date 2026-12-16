@@ -5,6 +5,7 @@ import emailjs from "@emailjs/browser";
 import { personalInfo } from "@/data/constants";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import {
+  HiOutlinePhone,
   HiOutlineMail,
   HiOutlineLocationMarker,
   HiCheck,
@@ -24,10 +25,18 @@ const itemVariants = {
 
 export default function Contact() {
   const formRef = useRef();
+  const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
+
+  function updateDraft(form) {
+    const data = new FormData(form);
+    const body = data.get("message") + "\n\n" + data.get("from_name") + " <" + data.get("from_email") + ">";
+    setDraft("mailto:" + personalInfo.email + "?subject=" + encodeURIComponent(data.get("subject")) + "&body=" + encodeURIComponent(body));
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === "sending") return;
     setStatus("sending");
 
     try {
@@ -37,13 +46,14 @@ export default function Contact() {
         formRef.current,
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
       );
+      setDraft("");
       setStatus("success");
       formRef.current.reset();
-      setTimeout(() => setStatus("idle"), 5000);
     } catch (err) {
-      console.error("EmailJS error:", err);
+      const reason = err?.text || err?.message || String(err);
+      console.error(`EmailJS error (${err?.status ?? "network"}): ${reason}`);
+      updateDraft(formRef.current);
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 5000);
     }
   };
 
@@ -90,6 +100,18 @@ export default function Contact() {
 
               <div className={styles.contactItem}>
                 <div className={styles.contactIcon}>
+                  <HiOutlinePhone size={22} />
+                </div>
+                <div>
+                  <p className={styles.itemLabel}>Phone</p>
+                  <a href={"tel:" + personalInfo.phone.replaceAll(" ", "")} className={styles.itemValue}>
+                    {personalInfo.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className={styles.contactItem}>
+                <div className={styles.contactIcon}>
                   <HiOutlineLocationMarker size={22} />
                 </div>
                 <div>
@@ -129,6 +151,10 @@ export default function Contact() {
             className={`glass-card ${styles.contactForm}`}
             variants={itemVariants}
             onSubmit={handleSubmit}
+            onChange={(event) => {
+              if (status === "success") setStatus("idle");
+              if (status === "error") updateDraft(event.currentTarget);
+            }}
           >
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
@@ -206,6 +232,15 @@ export default function Contact() {
                 </>
               )}
             </button>
+            {status === "error" && (
+              <p role="alert">
+                Your message wasn&apos;t sent. Your draft is still here.{" "}
+                <a href={draft} style={{ color: "var(--accent)", textDecoration: "underline" }}>
+                  Open it in your email app
+                </a>{" "}
+                or email {personalInfo.email} directly.
+              </p>
+            )}
           </motion.form>
         </div>
       </motion.div>

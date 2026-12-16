@@ -1,30 +1,22 @@
 "use client";
 import { motion } from "framer-motion";
 import { FaCode, FaBrain, FaDatabase, FaRocket } from "react-icons/fa";
-import { personalInfo } from "@/data/constants";
+import { projects } from "@/data/projects";
+import { personalInfo, experiences, SkillsInfo } from "@/data/constants";
 import styles from "./About.module.css";
 
+const stats = [
+  ["Projects", projects.length],
+  ["Skills", new Set(SkillsInfo.flatMap(group => group.skills.map(skill => skill.name))).size],
+  ["Work roles", experiences.length],
+  ["Spoken languages", personalInfo.languages.length],
+];
+
 const highlights = [
-  {
-    icon: <FaCode size={28} />,
-    title: "Full Stack Dev",
-    desc: "Building end-to-end web applications with React, Spring Boot & modern tech stacks.",
-  },
-  {
-    icon: <FaBrain size={28} />,
-    title: "AI / ML",
-    desc: "Creating intelligent systems using TensorFlow, PyTorch & advanced ML algorithms.",
-  },
-  {
-    icon: <FaDatabase size={28} />,
-    title: "Data Science",
-    desc: "Extracting insights from data using Python, Pandas, and statistical modeling.",
-  },
-  {
-    icon: <FaRocket size={28} />,
-    title: "Problem Solver",
-    desc: "Passionate about solving complex problems with clean, efficient code.",
-  },
+  { icon: <FaCode size={28} />, title: "Backend engineering", desc: "I build APIs that route support tickets and queue long-running audio jobs." },
+  { icon: <FaBrain size={28} />, title: "AI evaluation", desc: "I write tests that expose where coding agents miss requirements." },
+  { icon: <FaDatabase size={28} />, title: "Machine learning", desc: "I combine time-series models to forecast rainfall in Northeast India." },
+  { icon: <FaRocket size={28} />, title: "Cloud deployment", desc: "I package services with Docker and deploy them on Google Cloud and Render." },
 ];
 
 const containerVariants = {
@@ -50,44 +42,29 @@ export default function About() {
           About Me
         </motion.h2>
         <motion.p className="section-subtitle" variants={itemVariants}>
-          A quick snapshot of who I am and what drives me
+          {personalInfo.title} · {personalInfo.location}
         </motion.p>
 
         <motion.div className={styles.aboutContent} variants={itemVariants}>
           <div className={styles.aboutText}>
             <p>
-              I&apos;m a <strong>B.Tech CSE</strong> student at{" "}
-              <strong>{personalInfo.university}</strong> with a deep passion for
-              technology, software development, and artificial intelligence.
+              I graduated from <strong>{personalInfo.university}</strong> with a B.Tech in Computer Science and Engineering.
+              My research focused on forecasting rainfall three days ahead across four cities in Northeast India.
             </p>
             <p>
-              My journey spans across full-stack web development, machine learning,
-              and data science. I thrive on building applications that are not only
-              functional but also beautifully designed and user-focused.
+              At Eskillveda, I built tools that separate songs into individual tracks and extract tables from scanned documents.
+              Today I evaluate how AI agents use command-line tools to solve software engineering problems.
             </p>
-            <p>
-              When I&apos;m not coding, I explore new tech, contribute to open-source,
-              and constantly push myself to learn something new every day.
-            </p>
+            <p><strong>Languages</strong><br />{personalInfo.languages.join(" · ")}</p>
           </div>
 
           <div className={styles.statsGrid}>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>3+</span>
-              <span className={styles.statLabel}>Projects Built</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>50+</span>
-              <span className={styles.statLabel}>Skills Mastered</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>1</span>
-              <span className={styles.statLabel}>Internship</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statNumber}>4</span>
-              <span className={styles.statLabel}>Years Learning</span>
-            </div>
+            {stats.map(([label, value]) => (
+              <div className={styles.stat} key={label}>
+                <span className={styles.statNumber}>{value}</span>
+                <span className={styles.statLabel}>{label}</span>
+              </div>
+            ))}
           </div>
         </motion.div>
 

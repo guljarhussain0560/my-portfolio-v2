@@ -68,6 +68,8 @@
 }
 
 .skillName {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -77,7 +79,7 @@
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .skillsGrid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
     gap: 12px;
   }
 

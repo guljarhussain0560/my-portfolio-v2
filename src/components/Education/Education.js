@@ -57,10 +57,10 @@ export default function Education() {
 
               <div className={styles.eduMeta}>
                 <span className={styles.eduDate}>📅 {edu.date}</span>
-                <span className={styles.eduGrade}>
+                {edu.grade && <span className={styles.eduGrade}>
                   <FaGraduationCap size={14} />
                   {edu.grade}
-                </span>
+                </span>}
               </div>
 
               <p className={styles.eduDesc}>{edu.desc}</p>

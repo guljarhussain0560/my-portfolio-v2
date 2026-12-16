@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaAws } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
 import * as SiIcons from "react-icons/si";
 import { SkillsInfo } from "@/data/constants";
 import styles from "./Skills.module.css";
 
 function SkillIcon({ iconName, color }) {
-  const IconComponent = SiIcons[iconName];
+  const IconComponent = { FaAws, VscVscode }[iconName] || SiIcons[iconName];
   if (!IconComponent) return <span style={{ fontSize: 28, color }}>⬡</span>;
   return <IconComponent size={28} color={color} />;
 }
@@ -40,7 +42,7 @@ export default function Skills() {
           Skills & Technologies
         </motion.h2>
         <motion.p className="section-subtitle" variants={itemVariants}>
-          Technologies I&apos;ve been working with and mastering
+          Tools and techniques I use in software development and AI
         </motion.p>
 
         {/* Tab Buttons */}
@@ -49,6 +51,7 @@ export default function Skills() {
             <button
               key={cat.title}
               className={`${styles.tab} ${activeTab === i ? styles.activeTab : ""}`}
+              aria-pressed={activeTab === i}
               onClick={() => setActiveTab(i)}
             >
               {cat.title}

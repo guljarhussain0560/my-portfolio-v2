@@ -1,121 +1,130 @@
 "use client";
-import { motion } from "framer-motion";
+
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { projects } from "@/data/constants";
+import { FiArrowRight, FiArrowUpRight, FiGithub, FiSearch, FiX } from "react-icons/fi";
+import { projects } from "@/data/projects";
 import styles from "./Projects.module.css";
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
-};
+const filters = ["All", ...(projects.some(p => p.featured) ? ["Featured"] : []),
+  ...new Set(projects.flatMap(p => p.categories))];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
+function Artwork({ project }) {
+  return (
+    <Image
+      src={project.image || "/assets/projects/" + project.id + ".webp"}
+      width={1600} height={900} alt=""
+      sizes="(max-width: 720px) 100vw, (max-width: 1200px) 55vw, 680px"
+      className={styles.image}
+    />
+  );
+}
+
+function Links({ project }) {
+  return Object.entries(project.links || {}).map(([label, url]) => url && (
+    <a key={label} href={url} target="_blank" rel="noopener noreferrer"
+      aria-label={project.title + " " + label}>
+      {url.startsWith("https://github.com/") ? <FiGithub /> : <FiArrowUpRight />}
+      {label}
+    </a>
+  ));
+}
+
+function Details({ project, dismiss }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+  return (
+    <dialog ref={ref} className={styles.dialog} aria-labelledby="project-name"
+      onCancel={dismiss} onClick={event => {
+        if (event.target === event.currentTarget) dismiss();
+      }}>
+      <div>
+        <button className={styles.close} aria-label="Close details" onClick={dismiss}><FiX /></button>
+        <Artwork project={project} />
+        <div className={styles.content}>
+          <small>{project.categories.join(" · ")}</small>
+          <h3 id="project-name">{project.title}</h3>
+          <p>{project.description} {project.details}</p>
+          <div className={styles.tags}>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <div className={styles.actions}><Links project={project} /></div>
+        </div>
+      </div>
+    </dialog>
+  );
+}
 
 export default function Projects() {
-  return (
-    <section id="projects" className="section">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={containerVariants}
-      >
-        <motion.h2 className="section-title" variants={itemVariants}>
-          Projects
-        </motion.h2>
-        <motion.p className="section-subtitle" variants={itemVariants}>
-          Some things I&apos;ve built that I&apos;m proud of
-        </motion.p>
+  const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(null);
+  const reduced = useReducedMotion();
+  const results = projects.filter(p => {
+    const matches = filter === "All" || (filter === "Featured" ? p.featured : p.categories.includes(filter));
+    return matches && [p.title, p.description, p.details, ...p.categories, ...p.tags]
+      .join(" ").toLowerCase().includes(query.trim().toLowerCase());
+  });
 
-        <div className={styles.projectsGrid}>
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              className={`glass-card ${styles.projectCard}`}
-              variants={itemVariants}
-              whileHover={{ y: -8 }}
-            >
-              <div className={styles.imageContainer}>
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={600}
-                  height={340}
-                  className={styles.projectImage}
-                />
-                <div className={styles.imageOverlay}>
-                  <div className={styles.overlayLinks}>
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.overlayLink}
-                        aria-label="View source code"
-                      >
-                        <FaGithub size={20} />
-                      </a>
-                    )}
-                    {project.webapp && (
-                      <a
-                        href={project.webapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.overlayLink}
-                        aria-label="View live demo"
-                      >
-                        <FaExternalLinkAlt size={18} />
-                      </a>
-                    )}
+  return (
+    <section id="projects" className={"section " + styles.gallery}>
+      <h2 className="section-title">Projects</h2>
+      <p className="section-subtitle">Applications, experiments and research</p>
+      <div className={styles.toolbar}>
+        <div className={styles.filters} role="group" aria-label="Filter projects">
+          {filters.map(name => (
+            <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <label className={styles.search}>
+          <FiSearch />
+          <input type="search" placeholder="Search projects" aria-label="Search projects"
+            value={query} onChange={e => setQuery(e.target.value)} />
+          <span role="status" aria-label="Matching projects">{results.length}/{projects.length}</span>
+        </label>
+      </div>
+      <div className={styles.grid}>
+        <AnimatePresence mode="popLayout">
+          {results.map((p, index) => (
+            <motion.article key={p.id} layout={reduced ? false : "position"}
+              initial={reduced ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.12 } }}
+              transition={{ duration: reduced ? 0 : 0.38, delay: (index % 2) * 0.07,
+                layout: { type: "spring", stiffness: 320, damping: 32 } }}
+              className={p.wide || results.length === 1 ? styles.wide : undefined}>
+              <div className={styles.card}>
+                <button className={styles.cover} onClick={() => setSelected(p)}
+                  aria-label={"View " + p.title + " details"}>
+                  <Artwork project={p} />
+                </button>
+                <div className={styles.content}>
+                  <small>{p.featured && "Featured · "}{p.categories[0]}</small>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                  <div className={styles.tags}>{p.tags.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
+                  <div className={styles.actions}>
+                    <Links project={p} />
+                    <button onClick={() => setSelected(p)} aria-label={"Details for " + p.title}>
+                      Details <FiArrowRight />
+                    </button>
                   </div>
                 </div>
               </div>
-
-              <div className={styles.projectContent}>
-                <h3 className={styles.projectTitle}>{project.title}</h3>
-                <p className={styles.projectDesc}>{project.description}</p>
-
-                <div className={styles.tags}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className={styles.tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className={styles.projectActions}>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionBtn}
-                    >
-                      <FaGithub size={16} />
-                      Code
-                    </a>
-                  )}
-                  {project.webapp && (
-                    <a
-                      href={project.webapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionBtn}
-                    >
-                      <FaExternalLinkAlt size={14} />
-                      Live Demo
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+            </motion.article>
           ))}
-        </div>
-      </motion.div>
+        </AnimatePresence>
+      </div>
+      {!results.length && <div className={styles.empty}>No matching projects.
+        <button onClick={() => { setFilter("All"); setQuery(""); }}>Clear filters</button>
+      </div>}
+      {selected && <Details project={selected} dismiss={() => setSelected(null)} />}
     </section>
   );
 }

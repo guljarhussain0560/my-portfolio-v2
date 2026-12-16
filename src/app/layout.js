@@ -5,12 +5,11 @@ export const metadata = {
   title: `${personalInfo.name} | ${personalInfo.title}`,
   description: personalInfo.description,
   keywords:
-    `${personalInfo.name}, Full Stack Developer, AI Engineer, ML Engineer, React, Next.js, Spring Boot, Python, Portfolio`,
+    `${personalInfo.name}, ${personalInfo.title}, Backend Development, Agent Evaluation, Java, FastAPI, Spring Boot, Python, Portfolio`,
   authors: [{ name: personalInfo.name }],
   openGraph: {
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description:
-      `Explore the portfolio of ${personalInfo.name} – building innovative web apps and AI solutions.`,
+    description: personalInfo.description,
     type: "website",
   },
 };

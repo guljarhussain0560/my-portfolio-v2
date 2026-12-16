@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import { FiTerminal } from "react-icons/fi";
 import Image from "next/image";
 import { experiences } from "@/data/constants";
 import styles from "./Experience.module.css";
@@ -44,18 +45,18 @@ export default function Experience() {
               <div className={`glass-card ${styles.expCard}`}>
                 <div className={styles.expHeader}>
                   <div className={styles.companyLogo}>
-                    <Image
+                    {exp.img ? <Image
                       src={exp.img}
                       alt={exp.company}
                       width={56}
                       height={56}
                       className={styles.logoImg}
-                    />
+                    /> : <FiTerminal size={28} color="var(--accent)" />}
                   </div>
                   <div className={styles.expInfo}>
                     <h3 className={styles.expRole}>{exp.role}</h3>
                     <p className={styles.expCompany}>{exp.company}</p>
-                    <p className={styles.expDate}>{exp.date}</p>
+                    <p className={styles.expDate}>{[exp.date, exp.location].filter(Boolean).join(" · ")}</p>
                   </div>
                 </div>
 
